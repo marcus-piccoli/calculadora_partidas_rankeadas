@@ -34,7 +34,7 @@ O resultado exibe o saldo de vitórias (`vitórias - derrotas`) e o nível ranqu
 
 1.  Clone este repositório para o seu computador:
     ```bash
-    git clone [https://github.com/marcus-piccoli/calculadora_partidas_rankeadas.git](https://github.com/marcus-piccoli/calculadora_partidas_rankeadas.git)
+    git clone [https://github.com/marcus-piccoli/calculadora_partidas_rankeadas.git]
     ```
 2.  Abra o arquivo `index.html` em seu navegador de preferência.
 3.  Preencha os campos de vitórias e derrotas e clique em "Calcular Nível" para ver o resultado.
@@ -81,7 +81,7 @@ The result displays the win-loss balance (`wins - losses`) and the player's rank
 
 1.  Clone this repository to your computer:
     ```bash
-    git clone [https://github.com/marcus-piccoli/calculadora_partidas_rankeadas.git](https://github.com/marcus-piccoli/calculadora_partidas_rankeadas.git)
+    git clone [https://github.com/marcus-piccoli/calculadora_partidas_rankeadas.git]
     ```
 2.  Open the `index.html` file in your preferred browser.
 3.  Fill in the wins and losses fields and click "Calculate Rank" to see the result.
