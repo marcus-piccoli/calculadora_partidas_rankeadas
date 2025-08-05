@@ -1,6 +1,6 @@
-# 🏆 Calculadora de Partidas Rankeadas
+# Calculadora de Partidas Rankeadas
 
-[Read this in English](#ranked-match-calculator-en)
+[Read this in English](#ranked-match-calculator)
 
 ---
 
@@ -45,7 +45,7 @@ O resultado exibe o saldo de vitórias (`vitórias - derrotas`) e o nível ranqu
 
 ---
 
-# <a id="ranked-match-calculator-en"></a>🏆 Ranked Match Calculator
+# Ranked Match Calculator
 
 [Ler em Português](#calculadora-de-partidas-rankeadas)
 
