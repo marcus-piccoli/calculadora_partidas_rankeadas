@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Partidas Rankeadas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos customizados para a fonte */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-black text-white flex items-center justify-center min-h-screen">
+
+    <div class="bg-gray-900 p-8 rounded-lg shadow-2xl max-w-lg w-full text-center border-2 border-red-600">
+        <h1 class="text-3xl md:text-4xl font-bold mb-6 text-red-500">Calculadora de Partidas Rankeadas</h1>
+        
+        <p class="text-lg mb-6 text-gray-300">
+            Digite o número de vitórias e derrotas para descobrir seu saldo e nível ranqueado.
+        </p>
+
+        <form id="ranked-form" class="space-y-4">
+            <div>
+                <label for="vitorias" class="block text-sm font-medium text-gray-400">Vitórias:</label>
+                <input type="number" id="vitorias" name="vitorias" required class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-red-500 focus:border-red-500">
+            </div>
+            <div>
+                <label for="derrotas" class="block text-sm font-medium text-gray-400">Derrotas:</label>
+                <input type="number" id="derrotas" name="derrotas" required class="mt-1 block w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-red-500 focus:border-red-500">
+            </div>
+
+            <button type="submit" class="w-full py-3 px-4 bg-red-600 hover:bg-red-700 transition duration-300 rounded-md font-bold text-lg text-white">
+                Calcular Nível
+            </button>
+        </form>
+
+        <div id="resultado" class="mt-8 p-4 bg-gray-800 border border-red-600 rounded-md hidden">
+            </div>
+    </div>
+
+    <script>
+        // Função para calcular o nível do jogador
+        function calcularNivel(vitorias, derrotas) {
+            let saldoVitorias = vitorias - derrotas;
+            let nivel;
+
+            // Lógica corrigida para incluir o número 10 na categoria Ferro
+            if (vitorias <= 10) {
+                nivel = "Ferro";
+            } else if (vitorias >= 11 && vitorias <= 20) {
+                nivel = "Bronze";
+            } else if (vitorias >= 21 && vitorias <= 50) {
+                nivel = "Prata";
+            } else if (vitorias >= 51 && vitorias <= 80) {
+                nivel = "Ouro";
+            } else if (vitorias >= 81 && vitorias <= 90) {
+                nivel = "Diamante";
+            } else if (vitorias >= 91 && vitorias <= 100) {
+                nivel = "Lendário";
+            } else { // vitorias >= 101
+                nivel = "Imortal";
+            }
+
+            return { saldo: saldoVitorias, nivel: nivel };
+        }
+
+        // Obtendo os elementos do DOM
+        const form = document.getElementById('ranked-form');
+        const resultadoDiv = document.getElementById('resultado');
+
+        // Adicionando um "listener" para o evento de submit do formulário
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o recarregamento da página
+
+            // Obtendo os valores dos campos de input e garantindo que são interpretados na base 10
+            const vitorias = parseInt(document.getElementById('vitorias').value, 10);
+            const derrotas = parseInt(document.getElementById('derrotas').value, 10);
+
+            // Chamando a função para calcular o saldo e nível
+            const { saldo, nivel } = calcularNivel(vitorias, derrotas);
+
+            // Exibindo o resultado na div
+            resultadoDiv.innerHTML = `
+                <p class="text-xl md:text-2xl font-semibold">
+                    O Herói tem de saldo de <span class="text-red-400 font-bold">${saldo}</span> e está no nível de <span class="text-red-400 font-bold">${nivel}</span>.
+                </p>
+            `;
+            resultadoDiv.classList.remove('hidden'); // Torna a div visível
+        });
+    </script>
+</body>
+</html>
